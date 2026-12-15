@@ -123,3 +123,7 @@ await page.waitForTimeout(1000);   // ✕
 - `npx playwright codegen` で実際の業務画面を操作し、生成されたコードを読んでみる
 - `test.step()` でテストを手順ごとに区切る
 - Page Object パターンで、画面ごとの操作をクラスにまとめる
+
+## 次へ
+
+→ [04_connect_browser](../04_connect_browser/README.md): 実環境のアプリにつなぐ 3 パターン（URL を開く / 起動済み Chrome に接続 / 画面操作）
