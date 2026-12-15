@@ -11,6 +11,7 @@
     "test:03": "playwright test --project=default 03_dynamic_dom",
     "test:04": "playwright test --project=default 04_connect_browser",
     "test:04:connect": "playwright test --project=cdp --workers=1",
+    "test:05": "playwright test --project=default 05_locator",
     "test:ui": "playwright test --project=default --ui"
   },
   "devDependencies": {
