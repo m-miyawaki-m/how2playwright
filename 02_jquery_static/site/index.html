@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>02 jQuery 静的ページ | how2playwright</title>
+  <style>
+    body { font-family: sans-serif; max-width: 640px; margin: 2rem auto; }
+    .tabs button.active { font-weight: bold; text-decoration: underline; }
+    .tab-panel { display: none; border: 1px solid #ccc; padding: .5rem; }
+    .tab-panel.active { display: block; }
+    .accordion-body { display: none; padding-left: 1rem; }
+    .invalid { border-color: crimson; }
+    .error-text { color: crimson; font-size: .9em; }
+    #notice { display: none; background: #ffd; padding: .5rem; }
+  </style>
+  <script src="/vendor/jquery.js"></script>
+</head>
+<body>
+  <h1>jQuery 静的ページのサンプル</h1>
+  <p>HTML はすべて最初から書かれていて、jQuery が表示・非表示やクラスを切り替えるパターンです。</p>
+
+  <!-- 1. タブ -->
+  <section>
+    <h2>タブ</h2>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-target="#panel-news" class="active">お知らせ</button>
+      <button type="button" role="tab" data-target="#panel-faq">よくある質問</button>
+    </div>
+    <div id="panel-news" class="tab-panel active" role="tabpanel">新しい機能を追加しました。</div>
+    <div id="panel-faq" class="tab-panel" role="tabpanel">Q. 料金は？ A. 無料です。</div>
+  </section>
+
+  <!-- 2. アコーディオン（slideToggle のアニメーション付き） -->
+  <section>
+    <h2>アコーディオン</h2>
+    <div class="accordion">
+      <button type="button" class="accordion-header" aria-expanded="false">詳細を表示</button>
+      <div class="accordion-body">ここに詳細な説明が入ります。</div>
+    </div>
+  </section>
+
+  <!-- 3. 入力チェック -->
+  <section>
+    <h2>お問い合わせ</h2>
+    <form id="contact-form" novalidate>
+      <p>
+        <label for="email">メールアドレス</label>
+        <input id="email" type="email">
+        <span class="error-text" id="email-error"></span>
+      </p>
+      <p>
+        <label for="body">本文</label>
+        <textarea id="body" maxlength="100"></textarea>
+        <span id="counter">0 / 100</span>
+      </p>
+      <button type="submit" id="send">送信</button>
+    </form>
+    <!-- fadeIn で表示される -->
+    <div id="notice" role="alert"></div>
+  </section>
+
+  <script>
+    $(function () {
+      // タブ切り替え
+      $('.tabs button').on('click', function () {
+        $('.tabs button').removeClass('active');
+        $(this).addClass('active');
+        $('.tab-panel').removeClass('active');
+        $($(this).data('target')).addClass('active');
+      });
+
+      // アコーディオン（アニメーション 400ms）
+      $('.accordion-header').on('click', function () {
+        var $header = $(this);
+        $header.next('.accordion-body').slideToggle(400, function () {
+          var open = $(this).is(':visible');
+          $header.attr('aria-expanded', String(open)).text(open ? '詳細を閉じる' : '詳細を表示');
+        });
+      });
+
+      // 文字数カウンター
+      $('#body').on('input', function () {
+        $('#counter').text($(this).val().length + ' / 100');
+      });
+
+      // 送信時の入力チェック
+      $('#contact-form').on('submit', function (e) {
+        e.preventDefault();
+        var email = $('#email').val();
+        if (!/^[^@\s]+@[^@\s]+$/.test(email)) {
+          $('#email').addClass('invalid');
+          $('#email-error').text('メールアドレスの形式が正しくありません');
+          return;
+        }
+        $('#email').removeClass('invalid');
+        $('#email-error').text('');
+        $('#send').prop('disabled', true);
+        $('#notice').text('送信しました。ありがとうございます。').fadeIn(600);
+      });
+    });
+  </script>
+</body>
+</html>

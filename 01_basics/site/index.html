@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>01 基礎 | how2playwright</title>
+  <style>
+    body { font-family: sans-serif; max-width: 640px; margin: 2rem auto; }
+    .message { color: green; }
+    .error { color: crimson; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Playwright 基礎サンプル</h1>
+    <nav>
+      <a href="./about.html">このサイトについて</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>ログインフォーム</h2>
+      <form id="login-form">
+        <p>
+          <label for="username">ユーザー名</label>
+          <input id="username" name="username" type="text" placeholder="例: taro">
+        </p>
+        <p>
+          <label for="password">パスワード</label>
+          <input id="password" name="password" type="password">
+        </p>
+        <p>
+          <label><input type="checkbox" id="remember"> ログイン状態を保持する</label>
+        </p>
+        <p>
+          <label for="role">権限</label>
+          <select id="role">
+            <option value="viewer">閲覧者</option>
+            <option value="editor">編集者</option>
+            <option value="admin">管理者</option>
+          </select>
+        </p>
+        <button type="submit">ログイン</button>
+      </form>
+      <p id="result" role="status" data-testid="login-result"></p>
+    </section>
+
+    <section>
+      <h2>商品一覧</h2>
+      <ul id="products">
+        <li class="product">りんご <span class="price">120円</span></li>
+        <li class="product">みかん <span class="price">80円</span></li>
+        <li class="product">ぶどう <span class="price">300円</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    // 素の JavaScript（jQuery なし）でフォーム送信を処理する
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value;
+      const role = document.getElementById('role');
+      const result = document.getElementById('result');
+      if (!name || !pass) {
+        result.className = 'error';
+        result.textContent = 'ユーザー名とパスワードを入力してください';
+        return;
+      }
+      result.className = 'message';
+      result.textContent = `ようこそ、${name} さん（${role.options[role.selectedIndex].text}）`;
+    });
+  </script>
+</body>
+</html>
