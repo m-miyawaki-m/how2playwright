@@ -192,4 +192,4 @@ WebLogic 上の HTML + jQuery の業務画面で、よく出会う場面ごと�
 
 ## 次へ
 
-→ [README（目次）](../README.md)
+→ [06_library](../06_library/README.md): Selenium のようにライブラリとして使う
