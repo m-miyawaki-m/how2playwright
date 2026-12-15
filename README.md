@@ -10,6 +10,7 @@ Playwright を **段階的に** 学ぶためのサンプル集です。
 | [01_basics](./01_basics/README.md) | Playwright の基礎 | `page.goto` / locator / `expect` / 入力・クリック |
 | [02_jquery_static](./02_jquery_static/README.md) | jQuery の静的ページ | 表示切り替え・クラス変更・アニメーションのテスト、`page.evaluate` |
 | [03_dynamic_dom](./03_dynamic_dom/README.md) | JS で要素を動的生成するページ | 自動待機、`waitFor`、`waitForResponse`、`page.route` による API モック |
+| [04_connect_browser](./04_connect_browser/README.md) | 実環境のアプリにつなぐ | URL を開く / 起動済み Chrome に接続（`connectOverCDP`）/ 接続した画面の操作 |
 
 各フォルダは次の形になっています。
 
@@ -42,6 +43,8 @@ npm test             # すべて実行
 npm run test:01      # 01_basics だけ
 npm run test:02      # 02_jquery_static だけ
 npm run test:03      # 03_dynamic_dom だけ
+npm run test:04      # 04_connect_browser のパターン 1 だけ
+npm run test:04:connect  # 04 のパターン 2・3（デバッグモードの Chrome が必要。手順は 04 の README）
 npm run test:ui      # UI モード（1 ステップずつ画面を見ながら実行できる）
 ```
 

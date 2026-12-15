@@ -5,11 +5,13 @@
   "description": "Playwright を段階的に学ぶサンプル集（基礎 → jQuery 静的ページ → JS で動的生成されるページ）",
   "scripts": {
     "serve": "node server.js",
-    "test": "playwright test",
-    "test:01": "playwright test 01_basics",
-    "test:02": "playwright test 02_jquery_static",
-    "test:03": "playwright test 03_dynamic_dom",
-    "test:ui": "playwright test --ui"
+    "test": "playwright test --project=default",
+    "test:01": "playwright test --project=default 01_basics",
+    "test:02": "playwright test --project=default 02_jquery_static",
+    "test:03": "playwright test --project=default 03_dynamic_dom",
+    "test:04": "playwright test --project=default 04_connect_browser",
+    "test:04:connect": "playwright test --project=cdp --workers=1",
+    "test:ui": "playwright test --project=default --ui"
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",
