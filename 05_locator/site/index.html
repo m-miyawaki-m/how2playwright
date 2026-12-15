@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>05 locator 練習 | how2playwright</title>
+  <style>
+    body { font-family: sans-serif; margin: 1rem; }
+    header { display: flex; gap: 1rem; align-items: center; border-bottom: 1px solid #ccc; padding-bottom: .5rem; }
+    iframe { width: 100%; height: 360px; border: 1px solid #999; margin-top: .5rem; }
+    .btn-img { cursor: pointer; }
+  </style>
+  <script src="/vendor/jquery.js"></script>
+</head>
+<body>
+  <!-- 業務システムによくある「外枠 + iframe の中に本体」という構成を再現 -->
+  <header>
+    <h1>社員管理システム</h1>
+    <span id="login-user">ログイン中: 山田 太郎</span>
+    <!-- 古い画面にありがちな、画像だけのボタン -->
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="ログアウト" title="ログアウト" class="btn-img" width="24" height="24" id="logout">
+  </header>
+  <nav>
+    <a href="#" class="menu" data-page="frame-search.html">社員検索</a> |
+    <a href="#" class="menu" data-page="frame-notice.html">お知らせ</a>
+  </nav>
+  <iframe name="main" id="main-frame" src="frame-search.html" title="業務画面"></iframe>
+  <p id="logout-msg"></p>
+  <script>
+    $(function () {
+      $('.menu').on('click', function (e) {
+        e.preventDefault();
+        $('#main-frame').attr('src', $(this).data('page'));
+      });
+      $('#logout').on('click', function () { $('#logout-msg').text('ログアウトしました'); });
+    });
+  </script>
+</body>
+</html>
