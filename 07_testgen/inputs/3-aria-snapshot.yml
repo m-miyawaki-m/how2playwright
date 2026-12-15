@@ -1,0 +1,54 @@
+- heading "社員登録" [level=2]
+- table:
+  - rowgroup:
+    - row "社員番号* （半角数字6桁）":
+      - rowheader "社員番号*"
+      - cell "（半角数字6桁）":
+        - textbox
+        - text: （半角数字6桁）
+    - row "氏名*":
+      - rowheader "氏名*"
+      - cell:
+        - textbox
+    - row "フリガナ":
+      - rowheader "フリガナ"
+      - cell:
+        - textbox
+    - row "生年月日* （yyyy/MM/dd）":
+      - rowheader "生年月日*"
+      - cell "（yyyy/MM/dd）":
+        - textbox
+        - text: （yyyy/MM/dd）
+    - row "部署* 選択してください":
+      - rowheader "部署*"
+      - cell "選択してください":
+        - combobox:
+          - option "選択してください" [selected]
+          - option "営業部"
+          - option "開発部"
+          - option "総務部"
+    - row "雇用区分* 正社員 契約社員 派遣":
+      - rowheader "雇用区分*"
+      - cell "正社員 契約社員 派遣":
+        - radio "正社員" [checked]
+        - text: 正社員
+        - radio "契約社員"
+        - text: 契約社員
+        - radio "派遣"
+        - text: 派遣
+    - row "契約終了日 （契約社員・派遣のとき）":
+      - rowheader "契約終了日"
+      - cell "（契約社員・派遣のとき）":
+        - textbox
+        - text: （契約社員・派遣のとき）
+    - row "メールアドレス":
+      - rowheader "メールアドレス"
+      - cell:
+        - textbox
+    - row "内線番号":
+      - rowheader "内線番号"
+      - cell:
+        - textbox
+- paragraph:
+  - button "確認"
+  - button "クリア"

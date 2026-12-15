@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
-  // 01_basics 〜 04_connect_browser の *.spec.ts を実行します
+  // 各フォルダの *.spec.ts を実行します
   testDir: '.',
   testMatch: '**/*.spec.ts',
   reporter: 'list',

@@ -1,0 +1,34 @@
+<!-- validation.xml（抜粋）: Struts Validator の入力チェック定義。項目ごとのチェックが機械的に読み取れる -->
+<formset>
+  <form name="employeeForm">
+    <field property="empNo" depends="required,mask">
+      <arg key="label.empNo"/>
+      <var><var-name>mask</var-name><var-value>^[0-9]{6}$</var-value></var>
+    </field>
+    <field property="empName" depends="required,maxlength">
+      <arg key="label.empName"/>
+      <arg position="1" name="maxlength" key="${var:maxlength}" resource="false"/>
+      <var><var-name>maxlength</var-name><var-value>20</var-value></var>
+    </field>
+    <field property="empKana" depends="mask,maxlength">
+      <arg key="label.empKana"/>
+      <var><var-name>mask</var-name><var-value>^[ァ-ヶー　]*$</var-value></var>
+      <var><var-name>maxlength</var-name><var-value>40</var-value></var>
+    </field>
+    <field property="birthDate" depends="required,date">
+      <arg key="label.birthDate"/>
+      <var><var-name>datePatternStrict</var-name><var-value>yyyy/MM/dd</var-value></var>
+    </field>
+    <field property="deptCd" depends="required">
+      <arg key="label.deptCd"/>
+    </field>
+    <field property="mail" depends="maxlength,email">
+      <arg key="label.mail"/>
+      <var><var-name>maxlength</var-name><var-value>50</var-value></var>
+    </field>
+    <field property="extNo" depends="mask">
+      <arg key="label.extNo"/>
+      <var><var-name>mask</var-name><var-value>^[0-9]{4}$</var-value></var>
+    </field>
+  </form>
+</formset>

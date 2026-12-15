@@ -1,0 +1,14 @@
+<!-- struts-config.xml（抜粋）: 画面遷移の定義。どの操作でどの JSP に進むかが分かる -->
+<action-mappings>
+  <action path="/register"
+          type="jp.example.hr.action.RegisterAction"
+          name="employeeForm"
+          scope="request"
+          parameter="method"
+          validate="true"
+          input="/WEB-INF/jsp/register.jsp">
+    <forward name="input"    path="/WEB-INF/jsp/register.jsp"/>
+    <forward name="confirm"  path="/WEB-INF/jsp/registerConfirm.jsp"/>
+    <forward name="complete" path="/WEB-INF/jsp/registerComplete.jsp"/>
+  </action>
+</action-mappings>
