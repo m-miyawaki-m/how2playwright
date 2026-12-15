@@ -9,12 +9,10 @@
     "test:01": "playwright test 01_basics",
     "test:02": "playwright test 02_jquery_static",
     "test:03": "playwright test 03_dynamic_dom",
-    "test:ui": "playwright test --ui",
-    "report": "playwright show-report"
+    "test:ui": "playwright test --ui"
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",
-    "@types/node": "^22.0.0",
     "jquery": "^3.7.1"
   }
 }
