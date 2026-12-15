@@ -13,6 +13,7 @@ Playwright を **段階的に** 学ぶためのサンプル集です。
 | [04_connect_browser](./04_connect_browser/README.md) | 実環境のアプリにつなぐ | URL を開く / 起動済み Chrome に接続（`connectOverCDP`）/ 接続した画面の操作 |
 | [05_locator](./05_locator/README.md) | locator の使い方 | 概念、探し方と絞り込み、iframe・frameset、codegen / Pick locator、業務画面での使い分け |
 | [06_library](./06_library/README.md) | Selenium のようにライブラリとして使う | テストランナーなしで起動・接続・操作・データ取得、Selenium との対応表 |
+| [07_testgen](./07_testgen/README.md) | テストケースの自動生成 | 7 つの手法と必要なインプット（仕様書・項目定義・HTML・ソース・ログ）のサンプル、生成したテスト、AI へのプロンプト例 |
 
 各フォルダは次の形になっています。
 
@@ -49,6 +50,8 @@ npm run test:04      # 04_connect_browser のパターン 1 だけ
 npm run test:04:connect  # 04 のパターン 2・3（デバッグモードの Chrome が必要。手順は 04 の README）
 npm run test:05      # 05_locator だけ
 npm run lib:01       # 06_library のスクリプト（lib:01〜lib:04。先に npm run serve）
+npm run test:07      # 07_testgen の生成したテストだけ
+npm run gen:07       # 07 の項目定義から境界値のケースを作って表示（gen:07:pairwise も）
 npm run test:ui      # UI モード（1 ステップずつ画面を見ながら実行できる）
 ```
 
@@ -65,6 +68,7 @@ http://localhost:3000/ を開くと 01 のページが表示されます。
 - http://localhost:3000/01_basics/site/
 - http://localhost:3000/02_jquery_static/site/
 - http://localhost:3000/03_dynamic_dom/site/
+- http://localhost:3000/07_testgen/site/
 
 jQuery は CDN ではなく `node_modules` から `/vendor/jquery.js` として配信しているので、オフラインでも動きます。
 

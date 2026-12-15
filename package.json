@@ -16,7 +16,11 @@
     "lib:01": "node 06_library/01-launch.js",
     "lib:02": "node 06_library/02-connect.js",
     "lib:03": "node 06_library/03-scrape.js",
-    "lib:04": "node 06_library/04-batch.js"
+    "lib:04": "node 06_library/04-batch.js",
+    "test:07": "playwright test --project=default 07_testgen",
+    "gen:07": "node 07_testgen/tools/gen-cases.js boundary",
+    "gen:07:pairwise": "node 07_testgen/tools/gen-cases.js pairwise",
+    "gen:07:snapshot": "node 07_testgen/tools/snapshot.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",
