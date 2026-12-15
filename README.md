@@ -1,0 +1,71 @@
+# how2playwright
+
+Playwright を **段階的に** 学ぶためのサンプル集です。
+基礎から始めて、HTML + jQuery のページ、JavaScript で要素を後から作るページへと進みます。
+
+## 構成
+
+| フォルダ | テーマ | 学ぶこと |
+| --- | --- | --- |
+| [01_basics](./01_basics/README.md) | Playwright の基礎 | `page.goto` / locator / `expect` / 入力・クリック |
+| [02_jquery_static](./02_jquery_static/README.md) | jQuery の静的ページ | 表示切り替え・クラス変更・アニメーションのテスト、`page.evaluate` |
+| [03_dynamic_dom](./03_dynamic_dom/README.md) | JS で要素を動的生成するページ | 自動待機、`waitFor`、`waitForResponse`、`page.route` による API モック |
+
+各フォルダは次の形になっています。
+
+```
+NN_xxx/
+├── README.md      … 解説（日本語）
+├── site/          … テスト対象のサンプルページ（HTML）
+└── *.spec.ts      … Playwright のテスト
+```
+
+## 準備
+
+Node.js 20 以上（LTS 版）を推奨します。
+
+```bash
+npm install
+npx playwright install chromium   # テスト用ブラウザのダウンロード（初回のみ）
+```
+
+## テストの実行
+
+```bash
+npm test             # すべて実行
+npm run test:01      # 01_basics だけ
+npm run test:02      # 02_jquery_static だけ
+npm run test:03      # 03_dynamic_dom だけ
+npm run test:ui      # UI モード（1 ステップずつ画面を見ながら実行できる）
+npm run report       # 直前の実行結果を HTML レポートで開く
+```
+
+テスト実行時は `playwright.config.ts` の `webServer` 設定により、サンプルページ用のサーバー（`server.js`）が自動で起動します。
+
+## サンプルページをブラウザで見る
+
+```bash
+npm run serve
+```
+
+http://localhost:3000/ を開くと 01 のページが表示されます。
+
+- http://localhost:3000/01_basics/site/
+- http://localhost:3000/02_jquery_static/site/
+- http://localhost:3000/03_dynamic_dom/site/
+
+jQuery は CDN ではなく `node_modules` から `/vendor/jquery.js` として配信しているので、オフラインでも動きます。
+
+## 便利なコマンド
+
+```bash
+npx playwright codegen http://localhost:3000/02_jquery_static/site/
+```
+
+`codegen` はブラウザ操作を記録してテストコードを生成します（先に `npm run serve` でサーバーを起動しておきます）。どの locator を使えばよいか迷ったときに便利です。
+
+## 参考
+
+- 公式ドキュメント（英語）: https://playwright.dev/docs/intro
+- Locator: https://playwright.dev/docs/locators
+- 自動待機: https://playwright.dev/docs/actionability
