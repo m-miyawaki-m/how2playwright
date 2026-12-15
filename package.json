@@ -12,7 +12,11 @@
     "test:04": "playwright test --project=default 04_connect_browser",
     "test:04:connect": "playwright test --project=cdp --workers=1",
     "test:05": "playwright test --project=default 05_locator",
-    "test:ui": "playwright test --project=default --ui"
+    "test:ui": "playwright test --project=default --ui",
+    "lib:01": "node 06_library/01-launch.js",
+    "lib:02": "node 06_library/02-connect.js",
+    "lib:03": "node 06_library/03-scrape.js",
+    "lib:04": "node 06_library/04-batch.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",
