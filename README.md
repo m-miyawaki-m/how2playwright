@@ -22,12 +22,18 @@ NN_xxx/
 
 ## 準備
 
-Node.js 20 以上（LTS 版）を推奨します。
+- Node.js 20 以上（LTS 版）
+- Google Chrome（PC にインストール済みのものをそのまま使います）
 
 ```bash
 npm install
-npx playwright install chromium   # テスト用ブラウザのダウンロード（初回のみ）
 ```
+
+Playwright 用のブラウザをダウンロードする `npx playwright install` は不要です。
+`playwright.config.ts` の `channel: 'chrome'` で、インストール済みの Chrome を使うように設定しています。
+Microsoft Edge を使う場合は `channel: 'msedge'` に書き換えてください。
+
+依存ライブラリは `@playwright/test`（テスト本体）と `jquery`（サンプルページで使う jQuery をオフラインで配信するため）の 2 つだけです。
 
 ## テストの実行
 
@@ -37,7 +43,6 @@ npm run test:01      # 01_basics だけ
 npm run test:02      # 02_jquery_static だけ
 npm run test:03      # 03_dynamic_dom だけ
 npm run test:ui      # UI モード（1 ステップずつ画面を見ながら実行できる）
-npm run report       # 直前の実行結果を HTML レポートで開く
 ```
 
 テスト実行時は `playwright.config.ts` の `webServer` 設定により、サンプルページ用のサーバー（`server.js`）が自動で起動します。
