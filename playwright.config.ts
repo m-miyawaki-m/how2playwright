@@ -10,7 +10,8 @@ const AUTH_HEADER_VALUE = process.env.AUTH_HEADER_VALUE || 'taro';
 
 export default defineConfig({
   testDir: './tests',
-  reporter: 'list',
+  // エビデンス: 結果は画面（list）と HTML レポート（playwright-report/index.html）に出す
+  reporter: [['list'], ['html', { open: 'never' }]],
 
   use: {
     // PC にインストール済みの Google Chrome を使う（npx playwright install は不要）
@@ -18,6 +19,8 @@ export default defineConfig({
     baseURL: process.env.BASE_URL || 'http://127.0.0.1:3000',
     // ModHeader の代わり: すべてのリクエスト（iframe・jQuery・API も）にヘッダーを付ける
     extraHTTPHeaders: { [AUTH_HEADER_NAME]: AUTH_HEADER_VALUE },
+    // エビデンス: すべてのテストの最後に画面を 1 枚撮る（test-results/<テスト名>/ と HTML レポートに入る）
+    screenshot: 'on',
   },
 
   projects: [

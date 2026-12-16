@@ -42,7 +42,9 @@
 | キー | キーワード で Enter | `await f.locator('#keyword').press('Enter');` |
 | 標準ダイアログ OK | （alert / confirm が出る操作の後に書く） | `page.once('dialog', (d) => d.accept());` を**ダイアログが出る操作の前**に書く |
 | 標準ダイアログ キャンセル | 同上 | `page.once('dialog', (d) => d.dismiss());` を同じく前に書く |
+| スクショ | 受注一覧 のスクショ（値に名前を書いてもよい） | `await page.screenshot({ path: test.info().outputPath('05-受注一覧.png') });` と `await test.info().attach('05-受注一覧', { path: test.info().outputPath('05-受注一覧.png') });` の 2 行。名前は `No を 2 桁-画面名`（値があれば `No-値`） |
 
+- **スクショ:** テストの最後の 1 枚は config（`screenshot: 'on'`）が自動で撮るので、途中の画面を残したいところにだけ書きます。保存先は `test-results/<テスト名>/` で、HTML レポートにも手順の順に並びます。
 - 画面の中に HTML で作ったダイアログ（項目定義の種類が「ダイアログ」）は、中の OK・キャンセルボタンを普通の「クリック」で押します。標準ダイアログは `window.alert` / `confirm` のときだけです。
 
 ## 確認（期待結果）

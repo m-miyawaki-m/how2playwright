@@ -77,6 +77,18 @@ npx playwright test tests/order.spec.ts   # ファイルを指定して実行
 - 詳細画面の「更新」はサーバーのメモリに残ります（sample-jquery を再起動すると元に戻る）。テストは他のテストが使わない受注（ORD-2026-016）のメモだけを変えています。
 - locator を調べたいときは、テストに `await page.pause();` を入れて実行し、Inspector の「Pick locator」を使います（codegen はヘッダーを付けられないため）。
 
+## 実行結果（エビデンス）
+
+実行するたびに、次の場所に結果が残ります（config の `reporter` と `screenshot: 'on'`）。
+
+| 場所 | 中身 |
+| --- | --- |
+| `playwright-report/index.html` | HTML レポート。テストごとの成否・手順・エラー・スクショ。`npx playwright show-report` で開く |
+| `test-results/<ファイル名>-<テスト名>-default/` | そのテストのスクショ。`test-finished-1.png`（最後の画面、全テスト）と、イベント定義の「スクショ」で撮った `05-受注一覧.png` など（手順の番号順に並ぶ） |
+
+- どちらも**次の実行で上書き（test-results は削除）されます**。エビデンスとして残すときは、実行後に 2 つのフォルダを日付などのフォルダへコピーします。
+- 途中の画面を撮る書き方は [testgen/operations.md](./testgen/operations.md) の「スクショ」。動画・トレースは取りません。
+
 ## 参考
 
 - 公式ドキュメント（英語）: https://playwright.dev/docs/intro
