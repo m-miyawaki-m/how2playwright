@@ -14,6 +14,7 @@
 | --- | --- |
 | [templates/screen-items.md](./templates/screen-items.md) | 画面項目定義の記入用テンプレート（画面の URL・iframe・目印、項目名 / 指定方法 / id・画面の文字 / 種類） |
 | [templates/events.md](./templates/events.md) | イベント定義の記入用テンプレート（No / 画面 / 操作 / 対象 / 値） |
+| [inspect.md](./inspect.md) | 画面項目定義の調べ方（指定方法の判定フロー、開発者ツール・Inspector での HTML の調べ方） |
 | [operations.md](./operations.md) | 操作（開く・入力・選択・クリック・確認…）と Playwright コードの対応表 |
 | [examples/order/](./examples/order/) | sample-jquery の受注管理を例にした記入例 |
 | [../tests/generated/order.spec.ts](../tests/generated/order.spec.ts) | 記入例から作ったテスト（5 ケース） |
@@ -21,7 +22,7 @@
 
 ## 使い方
 
-1. `templates/` の 2 ファイルをコピーして記入する（例: `testgen/examples/customer/screen-items.md` と `events.md`）。
+1. `templates/` の 2 ファイルをコピーして記入する（例: `testgen/examples/customer/screen-items.md` と `events.md`）。id やラベルの調べ方は [inspect.md](./inspect.md)。
 2. AI に渡す。
    - **Claude Code（このリポジトリを開いた状態）:** 「`testgen/examples/customer/` の 2 ファイルからテストを作って」と頼むと、スキル `playwright-testgen` が使われます。生成後にテストの実行まで行います。
    - **チャットの AI:** 2 ファイルと `operations.md` を添付し、下のプロンプトを送ります。
