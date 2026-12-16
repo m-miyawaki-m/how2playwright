@@ -52,17 +52,23 @@ test('TC03 検索結果の行から詳細を開き、一覧へ戻れる', async 
   await content.getByRole('button', { name: '検索', exact: true }).click();
   // 4. 受注一覧: 件数 が「3 件」
   await expect(content.locator('#result-count')).toHaveText('3 件');
-  // 5. 受注一覧: 「ORD-2026-009」の行の 詳細 をクリック
+  // 5. 受注一覧: スクショ
+  await page.screenshot({ path: test.info().outputPath('05-受注一覧.png') });
+  await test.info().attach('05-受注一覧', { path: test.info().outputPath('05-受注一覧.png') });
+  // 6. 受注一覧: 「ORD-2026-009」の行の 詳細 をクリック
   await content.locator('#result-body tr').filter({ hasText: 'ORD-2026-009' }).locator('.detail-button').click();
-  // 6. 受注詳細: 遷移を確認
+  // 7. 受注詳細: 遷移を確認
   await expect(content.locator('#screen-title')).toHaveText('受注詳細');
-  // 7. 受注詳細: 受注番号 が「ORD-2026-009」
+  // 8. 受注詳細: 受注番号 が「ORD-2026-009」
   await expect(content.locator('#detail-code')).toHaveText('ORD-2026-009');
-  // 8. 受注詳細: ステータス が「対応中」
+  // 9. 受注詳細: ステータス が「対応中」
   await expect(content.locator('#detail-status option:checked')).toHaveText('対応中');
-  // 9. 受注詳細: 一覧へ戻る をクリック
+  // 10. 受注詳細: スクショ
+  await page.screenshot({ path: test.info().outputPath('10-受注詳細.png') });
+  await test.info().attach('10-受注詳細', { path: test.info().outputPath('10-受注詳細.png') });
+  // 11. 受注詳細: 一覧へ戻る をクリック
   await content.locator('#back-to-list-button').click();
-  // 10. 受注一覧: 件数 が「3 件」
+  // 12. 受注一覧: 件数 が「3 件」
   await expect(content.locator('#result-count')).toHaveText('3 件');
 });
 
@@ -86,11 +92,14 @@ test('TC04 メニューから一覧を開き、詳細の更新をキャンセル
   await expect(content.locator('#confirm-dialog')).toBeVisible();
   // 8. 受注詳細: ダイアログのメッセージ が「この内容で更新しますか？」
   await expect(content.locator('#confirm-dialog-message')).toHaveText('この内容で更新しますか？');
-  // 9. 受注詳細: キャンセル をクリック
+  // 9. 受注詳細: スクショ（確認ダイアログ）
+  await page.screenshot({ path: test.info().outputPath('09-確認ダイアログ.png') });
+  await test.info().attach('09-確認ダイアログ', { path: test.info().outputPath('09-確認ダイアログ.png') });
+  // 10. 受注詳細: キャンセル をクリック
   await content.locator('#confirm-cancel-button').click();
-  // 10. 受注詳細: 確認ダイアログ が閉じる
+  // 11. 受注詳細: 確認ダイアログ が閉じる
   await expect(content.locator('#confirm-dialog')).toBeHidden();
-  // 11. 受注詳細: メッセージ が「更新をキャンセルしました。」
+  // 12. 受注詳細: メッセージ が「更新をキャンセルしました。」
   await expect(content.locator('#message')).toHaveText('更新をキャンセルしました。');
 });
 
