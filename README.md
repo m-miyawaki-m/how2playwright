@@ -1,85 +1,77 @@
 # how2playwright
 
-Playwright で **汎用的なテストケース** を書く方法と、**テストケースを自動生成** する手法をまとめたサンプル集です。
-基礎・jQuery の画面・JS で要素を後から作る画面の書き方から、実環境のアプリへの接続、テストケースの自動生成へと進みます。
+**概要:** Playwright の書き方を汎用的にまとめたリファレンス（[docs/](./docs/)）と、練習用の業務画面 [sample-jquery](https://github.com/m-miyawaki-m/sample-jquery) に対するテスト（[tests/](./tests/)）です。
+sample-jquery を起動してから `npm test` を実行します。必要なヘッダー（ModHeader で付けているもの）は config の `extraHTTPHeaders` で自動的に付きます。
 
 ## 構成
 
-| フォルダ | テーマ | 学ぶこと |
-| --- | --- | --- |
-| [01_basics](./01_basics/README.md) | Playwright の基礎 | `page.goto` / locator / `expect` / 入力・クリック |
-| [02_jquery_static](./02_jquery_static/README.md) | jQuery の静的ページ | 表示切り替え・クラス変更・アニメーションのテスト、`page.evaluate` |
-| [03_dynamic_dom](./03_dynamic_dom/README.md) | JS で要素を動的生成するページ | 自動待機、`waitFor`、`waitForResponse`、`page.route` による API モック |
-| [04_connect_browser](./04_connect_browser/README.md) | 実環境のアプリにつなぐ | URL を開く / 起動済み Chrome に接続（`connectOverCDP`）/ 接続した画面の操作 |
-| [05_locator](./05_locator/README.md) | locator の使い方 | 概念、探し方と絞り込み、iframe・frameset、codegen / Pick locator、業務画面での使い分け |
-| [06_library](./06_library/README.md) | Selenium のようにライブラリとして使う | テストランナーなしで起動・接続・操作・データ取得、Selenium との対応表 |
-| [07_testgen](./07_testgen/README.md) | テストケースの自動生成 | 7 つの手法と必要なインプット（仕様書・項目定義・HTML・ソース・ログ）のサンプル、生成したテスト、AI へのプロンプト例 |
-
-テスト対象のアプリ（WebLogic 上の業務画面など）は **このリポジトリには含めません**。実行時に URL を環境変数で指定します。
-以前あった練習用の画面（各フォルダの `site/`）とサーバーは削除しました。01〜03・05 の spec と 07 の `generated/` は、その画面向けに書いた **書き方の見本** として残しており、`npm test` では実行しません。実際の画面に合わせて URL と locator を書き換えて使います。
-
 ```
-NN_xxx/
-├── README.md      … 解説（日本語）
-└── *.spec.ts      … Playwright のテスト（01〜03・05 は見本）
+docs/                  … Playwright の書き方（どの画面にも使える汎用リファレンス）
+tests/                 … sample-jquery の画面に対するテスト
+  portal.spec.ts         ヘッダー表示、左メニューの開閉、ページ遷移
+  order.spec.ts          検索 → 一覧 → 詳細、該当なし、クリア、条件の引き継ぎ
+  detail-dialog.spec.ts  確認ダイアログ（OK・キャンセル・Esc）、API エラー（page.route）
+  auth-header.spec.ts    ヘッダー確認画面、ヘッダー無しの 403、別ユーザーのヘッダー
+  connect.cdp.spec.ts    起動済みの Chrome に接続して操作（npm run test:connect）
+  cdp-fixture.ts         接続用のフィクスチャ
+playwright.config.ts   … 接続先（BASE_URL）とヘッダーの設定
 ```
+
+## docs（書き方のリファレンス）
+
+| ファイル | 内容 |
+| --- | --- |
+| [01 基本](./docs/01-basics.md) | テストの形、操作（fill・selectOption・click など）、expect、値の読み取り |
+| [02 locator](./docs/02-locator.md) | 探し方と優先順位、絞り込み、strict、jQuery セレクターとの対応、locator の作らせ方 |
+| [03 iframe](./docs/03-iframe.md) | `frameLocator`、入れ子・frameset、iframe 内の遷移 |
+| [04 待ち方と通信](./docs/04-waiting-network.md) | 自動待機、明示的な待ち、`waitForResponse`、`page.route` による差し替え、API 呼び出し |
+| [05 ダイアログ](./docs/05-dialog.md) | 自作ダイアログ、alert / confirm、新しいタブ、ダウンロード |
+| [06 リクエストヘッダー](./docs/06-headers.md) | `extraHTTPHeaders`（ModHeader の代わり）、テストごとの変更、その他の認証 |
+| [07 起動済みの Chrome に接続](./docs/07-connect-browser.md) | `connectOverCDP`、デバッグモードの起動手順、注意点 |
+| [08 ライブラリとして使う](./docs/08-library.md) | テストランナーなしのスクリプト、Selenium との対応表 |
 
 ## 準備
 
-- Node.js 20 以上（LTS 版）
-- Google Chrome（PC にインストール済みのものをそのまま使います）
+- Node.js 20 以上
+- Google Chrome（インストール済みのものを使います。`npx playwright install` は不要）
+- sample-jquery（別のフォルダに clone して起動しておく）
 
 ```bash
+# sample-jquery 側
+npm install
+npm start            # http://127.0.0.1:3000/
+
+# このリポジトリ側
 npm install
 ```
 
-Playwright 用のブラウザをダウンロードする `npx playwright install` は不要です。
-`playwright.config.ts` の `channel: 'chrome'` で、インストール済みの Chrome を使うように設定しています。
-Microsoft Edge を使う場合は `channel: 'msedge'` に書き換えてください。
+依存ライブラリは `@playwright/test` だけです。Edge を使う場合は config の `channel` を `'msedge'` に変えます。
 
-依存ライブラリは `@playwright/test` の 1 つだけです。サーバーも不要で、テストは指定した URL の画面を直接開きます。
+## 設定（環境変数）
 
-## 対象の URL を指定する
-
-| 環境変数 | 使うところ | 例 |
+| 変数 | 既定値 | 説明 |
 | --- | --- | --- |
-| `BASE_URL` | テスト（`page.goto('menu')` のような相対パスの起点） | `http://appserver:7001/myapp/` |
-| `TARGET_URL` | 04 のテスト、06 のスクリプト、07 のスナップショット（開く画面そのもの） | `http://appserver:7001/myapp/login` |
+| `BASE_URL` | `http://127.0.0.1:3000` | テスト対象の URL |
+| `AUTH_HEADER_NAME` | `X-Auth-User` | 付けるヘッダー名（sample-jquery 側の `AUTH_HEADER_NAME` と合わせる） |
+| `AUTH_HEADER_VALUE` | `taro` | ヘッダーの値（sample-jquery 側で `AUTH_HEADER_VALUE` を指定したら同じ値に） |
+| `CDP_URL` | `http://localhost:9222` | 接続する Chrome のデバッグ用 URL（`test:connect` のみ） |
 
 ```powershell
-# PowerShell
-$env:BASE_URL = "http://appserver:7001/myapp/"
-npm test
+# PowerShell の例
+$env:AUTH_HEADER_NAME = "X-Employee-Id"; $env:AUTH_HEADER_VALUE = "E0001"; npm test
 ```
+
+## 実行
 
 ```bash
-# bash
-BASE_URL=http://appserver:7001/myapp/ npm test
+npm test               # すべて実行（接続用のテストを除く）
+npm run test:ui        # UI モード（1 ステップずつ画面を見ながら実行）
+npm run test:connect   # 起動済みの Chrome に接続するテスト（手順は docs/07）
+npx playwright test tests/order.spec.ts   # ファイルを指定して実行
 ```
 
-指定しないと、04 のテストはスキップされ、06・07 のスクリプトはメッセージを出して止まります。
-
-## テストの実行
-
-```bash
-npm test                 # 実行対象のテストをすべて実行（今は 04 のパターン 1）
-npm run test:04          # 04_connect_browser のパターン 1 だけ
-npm run test:04:connect  # 04 のパターン 2・3（デバッグモードの Chrome が必要。手順は 04 の README）
-npm run lib:01           # 06_library のスクリプト（lib:01〜lib:04。TARGET_URL を指定）
-npm run gen:07           # 07 の項目定義から境界値のケースを作って表示（gen:07:pairwise も）
-npm run gen:07:snapshot  # 07 の画面スナップショットを作る（TARGET_URL を指定）
-npm run test:ui          # UI モード（1 ステップずつ画面を見ながら実行できる）
-```
-
-自分で書いたテスト（`*.spec.ts`）は、見本のフォルダ以外に置けば `npm test` の対象になります。見本のフォルダは `playwright.config.ts` の `EXAMPLES` で指定しています。
-
-## 便利なコマンド
-
-```bash
-npx playwright codegen --channel chrome http://appserver:7001/myapp/
-```
-
-`codegen` はブラウザ操作を記録してテストコードを生成します。どの locator を使えばよいか迷ったときに便利です（詳しくは 05 と 07 の README）。
+- 詳細画面の「更新」はサーバーのメモリに残ります（sample-jquery を再起動すると元に戻る）。テストは他のテストが使わない受注（ORD-2026-016）のメモだけを変えています。
+- locator を調べたいときは、テストに `await page.pause();` を入れて実行し、Inspector の「Pick locator」を使います（codegen はヘッダーを付けられないため）。
 
 ## 参考
 
