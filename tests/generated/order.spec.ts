@@ -9,11 +9,11 @@ test('TC01 キーワードと区分で検索すると、一覧が絞り込まれ
   // 1. 受注検索: 開く
   await page.goto('/order.html?screen=search');
   // 2. 受注検索: キーワード に「アオバ」を入力
-  await content.locator('#keyword').fill('アオバ');
+  await content.getByLabel('キーワード', { exact: true }).fill('アオバ');
   // 3. 受注検索: 区分 で「ソフトウェア」を選択
-  await content.locator('#category').selectOption({ label: 'ソフトウェア' });
+  await content.getByLabel('区分', { exact: true }).selectOption({ label: 'ソフトウェア' });
   // 4. 受注検索: 検索 をクリック
-  await content.locator('#search-button').click();
+  await content.getByRole('button', { name: '検索', exact: true }).click();
   // 5. 受注一覧: 遷移を確認
   await expect(content.locator('#screen-title')).toHaveText('受注一覧');
   // 6. 受注一覧: 件数 が「1 件」
@@ -28,17 +28,17 @@ test('TC02 クリアで入力とプルダウンが初期状態に戻る', async 
   // 1. 受注検索: 開く
   await page.goto('/order.html?screen=search');
   // 2. 受注検索: キーワード に「北斗」を入力
-  await content.locator('#keyword').fill('北斗');
+  await content.getByLabel('キーワード', { exact: true }).fill('北斗');
   // 3. 受注検索: 区分 で「ハードウェア」を選択
-  await content.locator('#category').selectOption({ label: 'ハードウェア' });
+  await content.getByLabel('区分', { exact: true }).selectOption({ label: 'ハードウェア' });
   // 4. 受注検索: クリア をクリック
-  await content.locator('#clear-button').click();
+  await content.getByRole('button', { name: 'クリア', exact: true }).click();
   // 5. 受注検索: キーワード が空
-  await expect(content.locator('#keyword')).toHaveValue('');
+  await expect(content.getByLabel('キーワード', { exact: true })).toHaveValue('');
   // 6. 受注検索: 区分 が「すべて」
-  await expect(content.locator('#category option:checked')).toHaveText('すべて');
+  await expect(content.getByLabel('区分', { exact: true }).locator('option:checked')).toHaveText('すべて');
   // 7. 受注検索: キーワード にフォーカスがある
-  await expect(content.locator('#keyword')).toBeFocused();
+  await expect(content.getByLabel('キーワード', { exact: true })).toBeFocused();
 });
 
 test('TC03 検索結果の行から詳細を開き、一覧へ戻れる', async ({ page }) => {
@@ -47,9 +47,9 @@ test('TC03 検索結果の行から詳細を開き、一覧へ戻れる', async 
   // 1. 受注検索: 開く
   await page.goto('/order.html?screen=search');
   // 2. 受注検索: キーワード に「さくら」を入力
-  await content.locator('#keyword').fill('さくら');
+  await content.getByLabel('キーワード', { exact: true }).fill('さくら');
   // 3. 受注検索: 検索 をクリック
-  await content.locator('#search-button').click();
+  await content.getByRole('button', { name: '検索', exact: true }).click();
   // 4. 受注一覧: 件数 が「3 件」
   await expect(content.locator('#result-count')).toHaveText('3 件');
   // 5. 受注一覧: 「ORD-2026-009」の行の 詳細 をクリック
@@ -92,4 +92,19 @@ test('TC04 メニューから一覧を開き、詳細の更新をキャンセル
   await expect(content.locator('#confirm-dialog')).toBeHidden();
   // 11. 受注詳細: メッセージ が「更新をキャンセルしました。」
   await expect(content.locator('#message')).toHaveText('更新をキャンセルしました。');
+});
+
+test('TC05 該当するデータが無いときはメッセージが出る', async ({ page }) => {
+  const content = page.frameLocator('#content-frame');
+
+  // 1. 受注検索: 開く
+  await page.goto('/order.html?screen=search');
+  // 2. 受注検索: キーワード に「存在しない顧客」を入力
+  await content.getByLabel('キーワード', { exact: true }).fill('存在しない顧客');
+  // 3. 受注検索: 検索 をクリック
+  await content.getByRole('button', { name: '検索', exact: true }).click();
+  // 4. 受注一覧: 件数 が「0 件」
+  await expect(content.locator('#result-count')).toHaveText('0 件');
+  // 5. 受注一覧: 該当なしメッセージ が表示される
+  await expect(content.getByText('該当するデータがありません。', { exact: true })).toBeVisible();
 });
