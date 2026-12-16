@@ -65,6 +65,35 @@
 
    メニューと業務画面のように 1 つのページに枠が複数あるときは、画面ごとに別の「## 画面」として書き、それぞれに枠を書きます（記入例の「受注メニュー」と「受注検索」）。
 
+### 枠が分からないとき: すべての枠から探す
+
+`page.frames()` はページ内のすべての枠（入れ子も含む。先頭はページ本体）を返します。調べたい項目がどの枠にあるかを、テストの中で探せます。
+
+```ts
+// 調査用: 各枠に #keyword がいくつあるかを表示する（npx playwright test ファイル名 で実行し、出力を見る）
+for (const frame of page.frames()) {
+  console.log(frame.name() || '(top)', frame.url(), await frame.locator('#keyword').count());
+}
+
+// 操作に使う場合: 見つかった枠が 1 つだけであることを確かめてから使う
+await expect(page.frameLocator('#content-frame').locator('#keyword')).toBeVisible(); // 先に画面の表示を待つ
+const found = [];
+for (const frame of page.frames()) {
+  if ((await frame.locator('#keyword').count()) > 0) found.push(frame);
+}
+expect(found).toHaveLength(1);
+await found[0].locator('#keyword').fill('アオバ');
+```
+
+sample-jquery の受注検索では `(top) … 0`、`menu-frame … 0`、`content-frame … 1` と出て、#keyword が content-frame にあると分かります。
+
+注意:
+
+- **待たない:** `count()` はその瞬間の数を返すだけなので、枠の読み込みが終わる前だと 0 になります。画面の表示を待ってから探します。
+- **遅い:** 枠の数だけ探すので、項目ごとに使うとテストが遅くなります。
+- **誤検出:** 同じ id が複数の枠にあると、どれか 1 つに決まりません（上の例では `toHaveLength(1)` で失敗させています）。
+- **テンプレートの標準には入れない:** 枠が分かったら画面項目定義の「枠」に書き、生成されるテストは `frameLocator` を使います。この書き方は枠を調べるときの道具として使います。
+
 ## 記入のコツ
 
 - **指定方法の選び方:** id があれば id が一番確実です（開発者ツール（F12）で要素を選ぶと見えます）。id が無いときは、入力欄なら「ラベル」（`<label for>` がある）か「表の行」（表の左のセルに文字だけ）、ボタン・リンクなら「表示名」、メッセージなら「文字」を選びます。ラベルが結びついているかは、ラベルの文字をクリックして入力欄にカーソルが移るかで分かります。
