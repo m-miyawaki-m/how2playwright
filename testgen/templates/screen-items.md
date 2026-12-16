@@ -4,7 +4,7 @@
 書き方
 - 画面ごとに「## 画面: 画面名」を 1 つ作る（イベント定義の「画面」欄と同じ名前にする）
 - URL: その画面を直接開く URL（BASE_URL からの相対）。直接開けない画面は「-」
-- 枠: 画面が iframe の中にあれば iframe の id（#content-frame など）。入れ子なら #外側 → #内側。無ければ「なし」
+- 枠: 画面が iframe の中にあれば iframe の id（#content-frame など。id が無ければ iframe[name="main"]）。入れ子なら #外側 → #内側。無ければ「なし」（探し方は testgen/README.md の「枠（iframe）の探し方」）
 - 目印: 遷移の確認に使う要素と文字（例: #screen-title = 受注検索）
 - 指定方法の決め方と id・文字の調べ方は testgen/inspect.md
 - 指定方法: id（空欄も id）/ ラベル / 表の行 / 表示名 / 文字（意味とコードは testgen/operations.md の「要素の指定方法」）

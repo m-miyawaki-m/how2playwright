@@ -30,8 +30,7 @@ id を使わないほうがよい場合（1 で「いいえ」にする）:
 
 ### iframe の中かどうか・枠の id
 
-- 検証した要素から Elements パネルを上へたどり、`<iframe id="content-frame" …>` → `#document` の下にあれば iframe の中です。その iframe の id が画面項目定義の「枠」です。
-- iframe の中にさらに iframe がある画面は、外側から順に `#外側 → #内側` のように書きます（[docs/03 iframe](../docs/03-iframe.md)）。
+- 検証した要素から Elements パネルを上へたどり、`#document` のすぐ上に `<iframe …>` があれば iframe の中です。詳しい手順と「枠」への書き方は [README の「枠（iframe）の探し方」](./README.md#枠iframeの探し方) にあります。
 
 ### ラベルが結びついているか（ラベル と 表の行 の見分け）
 
