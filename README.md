@@ -32,6 +32,7 @@ playwright.config.ts   … 接続先（BASE_URL）とヘッダーの設定
 | [06 リクエストヘッダー](./docs/06-headers.md) | `extraHTTPHeaders`（ModHeader の代わり）、テストごとの変更、その他の認証 |
 | [07 起動済みの Chrome に接続](./docs/07-connect-browser.md) | `connectOverCDP`、デバッグモードの起動手順、注意点 |
 | [08 ライブラリとして使う](./docs/08-library.md) | テストランナーなしのスクリプト、Selenium との対応表 |
+| [09 座標で操作する](./docs/09-coordinates.md) | `page.mouse` / `page.keyboard` による座標クリック・入力、待ち、座標の調べ方（最後の手段） |
 
 ## 準備
 
