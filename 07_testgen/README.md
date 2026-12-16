@@ -8,21 +8,21 @@
 対象は WebLogic + Struts 1 の「社員登録」画面を再現したサンプル（iframe の中に入力 → 確認 → 完了 の 3 画面）です。
 
 ```bash
-npm run test:07            # 生成したテスト（generated/*.spec.ts）を実行
 npm run gen:07             # ④ 項目定義から境界値のケースを作って表示
 npm run gen:07:pairwise    # ④ 因子表からペアワイズのケースを作って表示
-npm run gen:07:snapshot    # ③ 画面のスナップショットを作る（先に npm run serve）
+npm run gen:07:snapshot    # ③ 画面のスナップショットを作る（TARGET_URL で対象の画面を指定）
 ```
 
-サンプル画面: http://localhost:3000/07_testgen/site/ （`npm run serve` で起動）
+> **注意:** 練習用の画面（`site/`）は削除しました。`generated/` のテストは、各手法で **生成した結果の見本** で、`npm test` では実行しません。実際の画面で使うときは `BASE_URL` を指定し、locator を画面に合わせて書き換えます。
+> ③ のインプットだった画面の HTML は [inputs/3-register.html](./inputs/3-register.html) に残しています。
 
 ## ファイル一覧
 
 | 手法 | インプット（inputs/） | 生成したもの（generated/） |
 | --- | --- | --- |
-| ① 操作記録 | 動いている画面（[site/](./site/)）と人の操作 | [01-recorded.spec.ts](./generated/01-recorded.spec.ts) |
+| ① 操作記録 | 動いている画面と人の操作 | [01-recorded.spec.ts](./generated/01-recorded.spec.ts) |
 | ② 仕様書から AI 生成 | [2-manual-test-spec.csv](./inputs/2-manual-test-spec.csv)、[2-screen-design.md](./inputs/2-screen-design.md) | [02-manual-spec.spec.ts](./generated/02-manual-spec.spec.ts) |
-| ③ 画面の HTML から生成 | [site/register.html](./site/register.html)、[3-aria-snapshot.yml](./inputs/3-aria-snapshot.yml) | [register-page.ts](./generated/register-page.ts)（Page Object） |
+| ③ 画面の HTML から生成 | [3-register.html](./inputs/3-register.html)、[3-aria-snapshot.yml](./inputs/3-aria-snapshot.yml) | [register-page.ts](./generated/register-page.ts)（Page Object） |
 | ④ 組み合わせ・境界値 | [4-field-definition.csv](./inputs/4-field-definition.csv)、[4-messages.csv](./inputs/4-messages.csv)、[4-pairwise-factors.csv](./inputs/4-pairwise-factors.csv) | [04-boundary.spec.ts](./generated/04-boundary.spec.ts)、[04-pairwise.spec.ts](./generated/04-pairwise.spec.ts)（生成スクリプト: [tools/gen-cases.js](./tools/gen-cases.js)） |
 | ⑤ ソースから生成 | [5-source/](./inputs/5-source/)（struts-config.xml、validation.xml、Action、JSP、プロパティ） | [05-source-rules.spec.ts](./generated/05-source-rules.spec.ts) |
 | ⑥ 操作ログ・業務手順 | [6-access-log.txt](./inputs/6-access-log.txt)、[6-business-manual.md](./inputs/6-business-manual.md) | [06-scenario.spec.ts](./generated/06-scenario.spec.ts) |
@@ -73,15 +73,14 @@ npm run gen:07:snapshot    # ③ 画面のスナップショットを作る（�
 **インプット:** 動いている画面と、人が 1 回操作すること
 
 ```bash
-npm run serve
-npx playwright codegen http://localhost:3000/07_testgen/site/
+npx playwright codegen --channel chrome http://appserver:7001/hr/
 ```
 
 **出力（codegen がそのまま出したコード）:**
 
 ```ts
 test('test', async ({ page }) => {
-  await page.goto('http://localhost:3000/07_testgen/site/');
+  await page.goto('http://appserver:7001/hr/');
   await page.locator('iframe[name="main"]').contentFrame().getByRole('row', { name: '社員番号* （半角数字6桁）' }).getByRole('textbox').click();
   await page.locator('iframe[name="main"]').contentFrame().getByRole('row', { name: '社員番号* （半角数字6桁）' }).getByRole('textbox').fill('200101');
   await page.locator('iframe[name="main"]').contentFrame().locator('input[name="empName"]').click();
@@ -140,7 +139,7 @@ test('No.5 入力チェック: 社員番号 重複', async () => {
 **インプット:** 画面の HTML（JSP の出力）と、アクセシビリティ スナップショット
 
 ```html
-<!-- site/register.html の抜粋。label が無く、name 属性と見た目用クラスだけがある古い画面の形 -->
+<!-- inputs/3-register.html の抜粋。label が無く、name 属性と見た目用クラスだけがある古い画面の形 -->
 <tr><th>社員番号<span class="req">*</span></th>
     <td><input type="text" name="empNo" class="txt-01" size="8"> （半角数字6桁）</td></tr>
 ```

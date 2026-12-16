@@ -3,12 +3,9 @@
 HTML の要素は最初からすべて書かれていて、jQuery が **表示・非表示やクラスを切り替える** タイプのページをテストします。
 既存の業務システムでよく見かける形です。
 
-- テスト対象: [site/index.html](./site/index.html)（タブ、アコーディオン、入力チェック、文字数カウンター）
-- テスト: [jquery-static.spec.ts](./jquery-static.spec.ts)
+- テスト（見本）: [jquery-static.spec.ts](./jquery-static.spec.ts)（タブ、アコーディオン、入力チェック、文字数カウンターのある画面を想定）
 
-```bash
-npm run test:02
-```
+> **注意:** 練習用の画面（`site/`）は削除しました。このフォルダの spec は **書き方の見本** で、`npm test` では実行しません。実際の画面に合わせて URL と locator を書き換えて使います。
 
 ## ポイント 1: jQuery のセレクターがそのまま使える
 

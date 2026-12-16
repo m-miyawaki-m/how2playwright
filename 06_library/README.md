@@ -13,14 +13,14 @@ Selenium WebDriver と同じ感覚で「起動 → 操作 → 読み取り → �
 - 出力先: `06_library/output/`（Git には入りません）
 
 ```bash
-npm run serve        # 別のターミナルでサンプル画面のサーバーを起動しておく
 npm run lib:01       # node 06_library/01-launch.js と同じ
 npm run lib:02       # 04 の README の手順で Chrome をデバッグモードで起動してから
 npm run lib:03
 npm run lib:04
 ```
 
-実際のアプリで試すときは、`TARGET_URL` で URL を指定します（PowerShell なら `$env:TARGET_URL = "http://appserver:7001/myapp/"`）。
+対象の画面の URL は `TARGET_URL` で指定します（PowerShell なら `$env:TARGET_URL = "http://appserver:7001/myapp/"`）。指定しないと止まります。
+スクリプトの中の locator は、削除した練習用画面に合わせた見本なので、実際の画面に合わせて書き換えます。
 Edge を使うときは `PW_CHANNEL=msedge`、画面を出さずに動かすときは `HEADLESS=1` を指定します。
 
 ---

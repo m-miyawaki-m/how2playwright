@@ -1,9 +1,13 @@
 // 03: 画面からデータを取り出して CSV に保存する（iframe の中の、JS で作られる表）
-//   npm run serve を起動した状態で:  node 06_library/03-scrape.js
+//   TARGET_URL に対象の画面の URL を指定して:  node 06_library/03-scrape.js
 const fs = require('node:fs');
 const { chromium } = require('@playwright/test');
 
-const URL = process.env.TARGET_URL || 'http://localhost:3000/05_locator/site/';
+const URL = process.env.TARGET_URL;
+if (!URL) {
+  console.error('TARGET_URL に対象の画面の URL を指定してください（例: TARGET_URL=http://appserver:7001/myapp/）');
+  process.exit(1);
+}
 
 (async () => {
   const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'chrome', headless: !!process.env.HEADLESS });

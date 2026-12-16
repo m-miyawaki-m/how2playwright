@@ -3,7 +3,7 @@ import { expect, type FrameLocator, type Page } from '@playwright/test';
 /**
  * ③ 画面の HTML から生成した Page Object（社員登録 HR-010）
  *
- * インプット: site/register.html（JSP が出力した HTML）と inputs/3-aria-snapshot.yml
+ * インプット: inputs/3-register.html（JSP が出力した HTML）と inputs/3-aria-snapshot.yml
  * AI へのプロンプト: inputs/7-prompts.md の「③」
  *
  * 生成のルール
@@ -58,7 +58,7 @@ export class RegisterPage {
   get heading() { return this.frame.getByRole('heading', { level: 2 }); }
 
   async open() {
-    await this.page.goto('/07_testgen/site/');
+    await this.page.goto('./') // BASE_URL（例: http://appserver:7001/hr/）を開く;
     await expect(this.heading).toHaveText('社員登録');
   }
 

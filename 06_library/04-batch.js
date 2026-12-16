@@ -1,8 +1,12 @@
 // 04: 同じ画面に、データを 1 件ずつ続けて入力する（業務画面への一括登録など）
-//   npm run serve を起動した状態で:  node 06_library/04-batch.js
+//   TARGET_URL に対象の画面の URL を指定して:  node 06_library/04-batch.js
 const { chromium } = require('@playwright/test');
 
-const URL = process.env.TARGET_URL || 'http://localhost:3000/03_dynamic_dom/site/';
+const URL = process.env.TARGET_URL;
+if (!URL) {
+  console.error('TARGET_URL に対象の画面の URL を指定してください（例: TARGET_URL=http://appserver:7001/myapp/）');
+  process.exit(1);
+}
 const items = ['見積書を送る', '請求書を確認する', '会議室を予約する'];
 
 (async () => {

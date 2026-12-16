@@ -6,12 +6,9 @@ Playwright のテストは、ほぼ次の 3 つの組み合わせでできてい
 2. **locator** で操作・確認したい要素を探す
 3. **`expect()`** で期待どおりかを確認する
 
-- テスト対象: [site/index.html](./site/index.html)（素の JavaScript で書いたログインフォームと商品一覧）
-- テスト: [basics.spec.ts](./basics.spec.ts)
+- テスト（見本）: [basics.spec.ts](./basics.spec.ts)（素の JavaScript で書いたログインフォームと商品一覧を想定）
 
-```bash
-npm run test:01
-```
+> **注意:** 練習用の画面（`site/`）は削除しました。このフォルダの spec は **書き方の見本** で、`npm test` では実行しません。実際の画面に合わせて URL と locator を書き換えて使います。
 
 ## 1. テストの書き方
 
@@ -26,7 +23,7 @@ test('テストの名前', async ({ page }) => {
 
 - `page` は、テストごとに新しく用意されるブラウザのタブです。
 - 操作はすべて非同期なので、`await` を付けます。付け忘れると、操作が終わる前に次の行へ進んでしまいます。
-- `/01_basics/site/` のような相対パスは、`playwright.config.ts` の `baseURL` からの相対パスです。
+- `/01_basics/site/` のような相対パスは、`playwright.config.ts` の `baseURL`（環境変数 `BASE_URL` で指定）からの相対パスです。
 - 同じ準備を毎回するときは `test.beforeEach` にまとめます。
 
 ## 2. locator（要素の探し方）

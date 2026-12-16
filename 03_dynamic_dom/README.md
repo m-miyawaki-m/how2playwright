@@ -3,15 +3,13 @@
 最初の HTML には「入れ物」しかなく、ボタンを押したり API の応答が返ってきたりしてから、jQuery が要素を **後から作る** ページをテストします。
 「テストを書いたら、要素がまだ無くて失敗する」という悩みが一番出やすいパターンです。
 
-- テスト対象: [site/index.html](./site/index.html)
-  - API（[site/api/products.json](./site/api/products.json)）から 0.8 秒遅れて商品一覧の表を作る
+- 想定する画面
+  - API（`api/products.json`）から 0.8 秒遅れて商品一覧の表を作る
   - TODO の追加・完了・削除（イベント委譲、`fadeOut` → `remove`）
   - クリックでモーダルを作って `body` に追加する
-- テスト: [dynamic-dom.spec.ts](./dynamic-dom.spec.ts)
+- テスト（見本）: [dynamic-dom.spec.ts](./dynamic-dom.spec.ts)
 
-```bash
-npm run test:03
-```
+> **注意:** 練習用の画面（`site/`）は削除しました。このフォルダの spec は **書き方の見本** で、`npm test` では実行しません。実際の画面に合わせて URL と locator を書き換えて使います。
 
 ## ポイント 1: locator は「探し方」なので、先に作ってよい
 

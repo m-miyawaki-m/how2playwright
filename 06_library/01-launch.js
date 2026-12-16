@@ -1,8 +1,12 @@
 // 01: Chrome を起動して画面を操作する（Selenium の new ChromeDriver() に相当）
-//   npm run serve を起動した状態で:  node 06_library/01-launch.js
+//   TARGET_URL に対象の画面の URL を指定して:  node 06_library/01-launch.js
 const { chromium } = require('@playwright/test'); // @playwright/test に含まれるブラウザ操作の部分だけを使う
 
-const URL = process.env.TARGET_URL || 'http://localhost:3000/01_basics/site/';
+const URL = process.env.TARGET_URL;
+if (!URL) {
+  console.error('TARGET_URL に対象の画面の URL を指定してください（例: TARGET_URL=http://appserver:7001/myapp/）');
+  process.exit(1);
+}
 
 (async () => {
   // インストール済みの Chrome を画面付きで起動する

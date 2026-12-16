@@ -4,12 +4,10 @@
 基本は **画面に見えているもの（役割・ラベル・文字）で探し**、iframe の中は **`frameLocator` で入ってから**探します。
 locator は自分で考えるより、**codegen や Pick locator に作らせて、必要なところだけ直す**のが早くて確実です。
 
-- 練習用の画面: [site/index.html](./site/index.html)（外枠 + iframe、label の無い入力欄、画像ボタン、JS で作られる表）、[site/frameset.html](./site/frameset.html)（frameset 構成）
-- テスト: [locator.spec.ts](./locator.spec.ts)（このページのコードはすべてここで動作確認しています）
+- 想定する画面: 外枠 + iframe、label の無い入力欄、画像ボタン、JS で作られる表、frameset 構成
+- テスト（見本）: [locator.spec.ts](./locator.spec.ts)（このページのコードは、削除前の練習用画面で動作確認したものです）
 
-```bash
-npm run test:05
-```
+> **注意:** 練習用の画面（`site/`）は削除しました。このフォルダの spec は **書き方の見本** で、`npm test` では実行しません。実際の画面に合わせて URL と locator を書き換えて使います。
 
 ---
 
