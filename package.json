@@ -4,7 +4,7 @@
   "private": true,
   "description": "Playwright を段階的に学ぶサンプル集（基礎 → jQuery 静的ページ → JS で動的生成されるページ）",
   "scripts": {
-    "serve": "vite",
+    "serve": "node server.js",
     "test": "playwright test --project=default",
     "test:01": "playwright test --project=default 01_basics",
     "test:02": "playwright test --project=default 02_jquery_static",
@@ -24,7 +24,6 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",
-    "jquery": "^3.7.1",
-    "vite": "^8.4.4"
+    "jquery": "^3.7.1"
   }
 }

@@ -26,7 +26,7 @@ NN_xxx/
 
 ## 準備
 
-- Node.js 20.19 以上 または 22.12 以上（LTS 版。Vite 8 の要件）
+- Node.js 20 以上（LTS 版）
 - Google Chrome（PC にインストール済みのものをそのまま使います）
 
 ```bash
@@ -37,11 +37,7 @@ Playwright 用のブラウザをダウンロードする `npx playwright install
 `playwright.config.ts` の `channel: 'chrome'` で、インストール済みの Chrome を使うように設定しています。
 Microsoft Edge を使う場合は `channel: 'msedge'` に書き換えてください。
 
-依存ライブラリは次の 3 つだけです。
-
-- `@playwright/test` … テスト本体
-- `vite` … サンプルページを配信する開発サーバー
-- `jquery` … サンプルページで使う jQuery（CDN を使わずオフラインで配信するため）
+依存ライブラリは `@playwright/test`（テスト本体）と `jquery`（サンプルページで使う jQuery をオフラインで配信するため）の 2 つだけです。
 
 ## テストの実行
 
@@ -59,7 +55,7 @@ npm run gen:07       # 07 の項目定義から境界値のケースを作って
 npm run test:ui      # UI モード（1 ステップずつ画面を見ながら実行できる）
 ```
 
-テスト実行時は `playwright.config.ts` の `webServer` 設定により、サンプルページ用の Vite 開発サーバー（設定は `vite.config.mts`）が自動で起動します。
+テスト実行時は `playwright.config.ts` の `webServer` 設定により、サンプルページ用のサーバー（`server.js`）が自動で起動します。
 
 ## サンプルページをブラウザで見る
 
@@ -74,14 +70,7 @@ http://localhost:3000/ を開くと 01 のページが表示されます。
 - http://localhost:3000/03_dynamic_dom/site/
 - http://localhost:3000/07_testgen/site/
 
-サーバーは Vite の開発サーバーです（`npm run serve` = `vite`）。設定は `vite.config.mts` にあり、次のようにしています。
-
-- リポジトリのルートをそのまま配信する（URL は `/フォルダ名/site/`）。複数の HTML ページを配信する `appType: 'mpa'` にしているので、存在しない URL は 404 になる
-- `/vendor/jquery.js` へのアクセスに `node_modules` の jQuery を返す。ページ側は業務画面と同じ普通の `<script src>` で読むので、CDN なし・オフラインで動く
-- `/` は 01 のページへ転送する
-- HTML を保存するとブラウザが自動で再読み込みされる（Vite の機能）
-
-Vite は配信した HTML に `<script type="module" src="/@vite/client">`（自動再読み込み用）を差し込みます。テストには影響しませんが、DevTools で見ると 1 行増えています。
+jQuery は CDN ではなく `node_modules` から `/vendor/jquery.js` として配信しているので、オフラインでも動きます。
 
 ## 便利なコマンド
 

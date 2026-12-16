@@ -21,9 +21,9 @@ export default defineConfig({
     { name: 'cdp', testMatch: '**/*.cdp.spec.ts' },
   ],
 
-  // テスト前にサンプルページ用の Vite 開発サーバーを自動で起動する
+  // テスト前にサンプルページ用のサーバーを自動で起動する
   webServer: {
-    command: 'npx vite',
+    command: 'node server.js',
     url: 'http://localhost:3000/01_basics/site/',
     reuseExistingServer: true,
   },
