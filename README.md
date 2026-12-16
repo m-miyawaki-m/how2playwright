@@ -1,6 +1,6 @@
 # how2playwright
 
-**概要:** Playwright の書き方を汎用的にまとめたリファレンス（[docs/](./docs/)）と、練習用の業務画面 [sample-jquery](https://github.com/m-miyawaki-m/sample-jquery) に対するテスト（[tests/](./tests/)）です。
+**概要:** Playwright の書き方を汎用的にまとめたリファレンス（[docs/](./docs/)）と、練習用の業務画面 [sample-jquery](https://github.com/m-miyawaki-m/sample-jquery) に対するテスト（[tests/](./tests/)）、画面定義から AI でテストを作るためのテンプレート（[testgen/](./testgen/)）です。
 sample-jquery を起動してから `npm test` を実行します。必要なヘッダー（ModHeader で付けているもの）は config の `extraHTTPHeaders` で自動的に付きます。
 
 ## 構成
@@ -14,6 +14,9 @@ tests/                 … sample-jquery の画面に対するテスト
   auth-header.spec.ts    ヘッダー確認画面、ヘッダー無しの 403、別ユーザーのヘッダー
   connect.cdp.spec.ts    起動済みの Chrome に接続して操作（npm run test:connect）
   cdp-fixture.ts         接続用のフィクスチャ
+  generated/             testgen の記入例から AI で作ったテスト
+testgen/               … 画面項目定義＋イベント定義 → テストを作るテンプレートと対応表（使い方は testgen/README.md）
+.claude/skills/        … Claude Code 用スキル（playwright-testgen）
 playwright.config.ts   … 接続先（BASE_URL）とヘッダーの設定
 ```
 

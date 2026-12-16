@@ -1,0 +1,61 @@
+# 画面項目定義: 受注管理（sample-jquery）
+
+## 画面: 受注メニュー
+
+- URL: /order.html
+- 枠: #menu-frame
+- 目印: -
+
+| 項目名 | id | 種類 | 備考 |
+| --- | --- | --- | --- |
+| 受注検索 | menu-search | リンク | 右の業務画面に受注検索を開く |
+| 受注一覧（全件） | menu-list | リンク | 右の業務画面に全件の一覧を開く |
+
+## 画面: 受注検索
+
+- URL: /order.html?screen=search
+- 枠: #content-frame
+- 目印: #screen-title = 受注検索
+
+| 項目名 | id | 種類 | 備考 |
+| --- | --- | --- | --- |
+| キーワード | keyword | テキスト | 受注番号・顧客名の一部 |
+| 区分 | category | プルダウン | すべて / ハードウェア / ソフトウェア / サービス |
+| ステータス | status | プルダウン | すべて / 受付 / 対応中 / 完了 / キャンセル |
+| 検索 | search-button | ボタン | 受注一覧へ遷移 |
+| クリア | clear-button | ボタン | 入力を空にする |
+
+## 画面: 受注一覧
+
+- URL: /order.html?screen=list
+- 枠: #content-frame
+- 目印: #screen-title = 受注一覧
+
+| 項目名 | id | 種類 | 備考 |
+| --- | --- | --- | --- |
+| 検索条件 | condition-text | 表示 | |
+| 件数 | result-count | 表示 | 「n 件」 |
+| 一覧 | result-body | 表 | 行は tr |
+| 詳細 | .detail-button | 行内ボタン | 受注詳細へ遷移 |
+| 該当なしメッセージ | no-result | 表示 | |
+| 検索条件に戻る | back-to-search-button | ボタン | |
+
+## 画面: 受注詳細
+
+- URL: -
+- 枠: #content-frame
+- 目印: #screen-title = 受注詳細
+
+| 項目名 | id | 種類 | 備考 |
+| --- | --- | --- | --- |
+| 受注番号 | detail-code | 表示 | |
+| 顧客名 | detail-customer | 表示 | |
+| ステータス | detail-status | プルダウン | 受付 / 対応中 / 完了 / キャンセル |
+| メモ | detail-memo | テキスト | |
+| 更新 | update-button | ボタン | 確認ダイアログを開く |
+| 一覧へ戻る | back-to-list-button | ボタン | |
+| メッセージ | message | 表示 | 更新結果 |
+| 確認ダイアログ | confirm-dialog | ダイアログ | HTML で作ったダイアログ |
+| ダイアログのメッセージ | confirm-dialog-message | 表示 | |
+| OK | confirm-ok-button | ボタン | 確認ダイアログ内 |
+| キャンセル | confirm-cancel-button | ボタン | 確認ダイアログ内 |
